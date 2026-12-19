@@ -5,8 +5,215 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fresh breads, pastries, and cakes from North Star Bakery.">
   <title>North Star Bakery | Home</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+
+  <style>
+    :root {
+      --cream: #FFF8F0;
+      --brown: #6B3E26;
+      --peach: #D88C5A;
+      --charcoal: #2F2A26;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--brown);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 8vw, 3.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+    }
+
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--brown);
+    }
+
+    .site-logo {
+      color: var(--cream);
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .site-header nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-header nav a {
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .site-header nav a:hover,
+    .site-header nav a[aria-current="page"] {
+      color: var(--peach);
+      text-decoration: underline;
+      text-underline-offset: 0.25rem;
+    }
+
+    main {
+      width: min(70rem, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2.5rem 0;
+    }
+
+    .hero-content,
+    .hero-image {
+      flex: 1 1 0;
+    }
+
+    .hero-image {
+      width: 100%;
+      margin: 0;
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      max-height: 28rem;
+      border-radius: 0.6rem;
+      object-fit: cover;
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      color: var(--brown);
+      font-size: 0.9rem;
+    }
+
+    .eyebrow {
+      color: var(--brown);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.2rem;
+      border: 2px solid var(--brown);
+      border-radius: 0.35rem;
+      background: var(--brown);
+      color: var(--cream);
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      border-color: var(--peach);
+      background: var(--peach);
+      color: var(--charcoal);
+    }
+
+    .content-section {
+      padding: 2rem 0;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feature-card {
+      flex: 1 1 0;
+      padding: 1rem;
+      border: 1px solid var(--peach);
+      border-radius: 0.6rem;
+      background: var(--cream);
+    }
+
+    .feature-card h3 {
+      margin-top: 0.25rem;
+    }
+
+    audio {
+      display: block;
+      width: min(100%, 30rem);
+      margin-top: 1rem;
+    }
+
+    .callout {
+      margin: 1rem 0 2rem;
+      padding: 1.5rem;
+      border-radius: 0.6rem;
+      background: var(--peach);
+    }
+
+    .callout h2 {
+      color: var(--charcoal);
+    }
+
+    .site-footer {
+      padding: 1.5rem 1rem;
+      background: var(--brown);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .site-footer p {
+      margin: 0.25rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem max(2rem, calc((100% - 70rem) / 2));
+      }
+
+      .hero {
+        flex-direction: row;
+        gap: 3rem;
+        padding: 4rem 0;
+      }
+
+      .feature-list {
+        flex-direction: row;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html">North Star Bakery</a>
@@ -36,10 +243,10 @@
       <figure class="hero-image">
         <picture>
           <source
-            srcset="./bakery-storefront_c.png"
+            srcset="bakery-storefront_c.png"
             media="(min-width: 768px)">
           <img
-            src="./bakery-storefront_c.png"
+            src="bakery-storefront_c.png"
             alt="The welcoming storefront of North Star Bakery">
         </picture>
         <figcaption>Fresh baking and a friendly welcome, every day.</figcaption>
@@ -76,7 +283,7 @@
       <p>Listen to a short welcome from our team.</p>
 
       <audio controls>
-        <source src="./bakery-welcome_c.mp3" type="audio/mpeg">
+        <source src="bakery-welcome_c.mp3" type="audio/mpeg">
         Your browser does not support audio playback.
       </audio>
     </section>
