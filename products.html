@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore breads, pastries, and treats from North Star Bakery.">
+  <meta name="description" content="Browse breads, pastries, and cakes from North Star Bakery.">
   <title>Our Products | North Star Bakery</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html">North Star Bakery</a>
+
     <nav aria-label="Main navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -23,54 +25,73 @@
 
   <main>
     <section class="page-intro">
-      <p class="eyebrow">Made fresh in small batches</p>
+      <p class="eyebrow">Baked fresh in small batches</p>
       <h1>Our Products</h1>
-      <p>Browse a few bakery favorites. Availability may vary throughout the day.</p>
+      <p>Freshly baked each morning, using good ingredients and a little patience.</p>
     </section>
 
     <section class="content-section" aria-labelledby="menu-heading">
-      <h2 id="menu-heading">Bakery favorites</h2>
+      <h2 id="menu-heading">Browse the menu</h2>
+
       <div class="filter-buttons" aria-label="Filter products">
         <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filter-button" type="button" data-filter="bread" aria-pressed="false">Breads</button>
         <button class="filter-button" type="button" data-filter="pastry" aria-pressed="false">Pastries</button>
-        <button class="filter-button" type="button" data-filter="treat" aria-pressed="false">Treats</button>
+        <button class="filter-button" type="button" data-filter="treat" aria-pressed="false">Cakes</button>
       </div>
 
       <div class="product-grid">
         <article class="product-card" data-category="bread">
           <figure>
-            <img src="bakery-feature-large_c.png" alt="Fresh artisan bread cooling at the bakery">
-            <figcaption>Small-batch artisan bread</figcaption>
+            <img src="bakery-feature-large_c.png" alt="Golden crusty sourdough loaf cooling on a rack">
+            <figcaption>Slow-fermented and baked fresh each morning.</figcaption>
           </figure>
-          <h3>Country sourdough</h3>
-          <p>A crisp crust and a soft, tangy center.</p>
+          <h3>House Sourdough</h3>
+          <p>A crisp crust, a chewy center, and a gentle tang.</p>
+        </article>
+
+        <article class="product-card" data-category="bread">
+          <figure>
+            <img src="bakery-feature-small_c.png" alt="Rustic country bread with a flour-dusted crust">
+            <figcaption>A hearty loaf for sharing at the table.</figcaption>
+          </figure>
+          <h3>Country Loaf</h3>
+          <p>Our everyday loaf, made with a blend of wholesome flours.</p>
         </article>
 
         <article class="product-card" data-category="pastry">
           <figure>
-            <img src="bakery-feature-small_c.png" alt="Freshly baked pastries ready to serve">
-            <figcaption>Pastries from our oven</figcaption>
+            <img src="bakery-signature_c.png" alt="Flaky golden butter croissant">
+            <figcaption>Layered by hand and baked until golden.</figcaption>
           </figure>
-          <h3>Butter croissant</h3>
-          <p>Flaky, golden layers made for a slow morning.</p>
+          <h3>Butter Croissant</h3>
+          <p>Light, flaky layers with rich butter in every bite.</p>
+        </article>
+
+        <article class="product-card" data-category="pastry">
+          <figure>
+            <img src="bakery-feature-small_c.png" alt="Fresh cinnamon roll topped with a light glaze">
+            <figcaption>A cozy favorite, made fresh for the morning.</figcaption>
+          </figure>
+          <h3>Cinnamon Roll</h3>
+          <p>Soft dough rolled with cinnamon sugar and finished with glaze.</p>
         </article>
 
         <article class="product-card" data-category="treat">
           <figure>
-            <img src="bakery-signature_c.png" alt="A signature sweet treat from North Star Bakery">
-            <figcaption>A neighborhood favorite</figcaption>
+            <img src="bakery-signature_c.png" alt="Slice of chocolate cake with chocolate frosting">
+            <figcaption>Rich chocolate cake for celebrations or just because.</figcaption>
           </figure>
-          <h3>Seasonal sweet</h3>
-          <p>Ask us what treat is in the case today.</p>
+          <h3>Chocolate Cake</h3>
+          <p>Ask us about today’s cakes and available pre-order options.</p>
         </article>
       </div>
     </section>
 
     <section class="callout">
-      <h2>Looking for something special?</h2>
-      <p>Contact us about availability and pre-orders.</p>
-      <a class="button" href="contact.html">Get in touch</a>
+      <h2>Want to place a pre-order?</h2>
+      <p>Send us a request and let us know what you’re looking for.</p>
+      <a class="button" href="contact.html">Contact &amp; Pre-Orders</a>
     </section>
   </main>
 
