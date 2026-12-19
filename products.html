@@ -2,125 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore breads, pastries, and cakes from North Star Bakery.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Products | North Star Bakery</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">North Star Bakery</a>
+    <a class="brand" href="index.html">
+      <img src="images/bakery-logo_c.png" alt="North Star Bakery logo">
+      <span>North Star Bakery</span>
+    </a>
+
     <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html" aria-current="page">Our Products</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact &amp; Pre-Orders</a></li>
-      </ul>
+      <a href="index.html">Home</a>
+      <a href="products.html" aria-current="page">Our Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact &amp; Pre-Orders</a>
     </nav>
   </header>
 
-  <main>
-    <section class="page-intro">
-      <h1>Our Products</h1>
-      <p>Freshly baked in small batches, using good ingredients and a little patience.</p>
-    </section>
+  <main class="content-section">
+    <p class="eyebrow">Made with care</p>
+    <h1>Our Products</h1>
+    <p>Browse our bakery favorites. Selection and availability may vary, so contact us about a specific item.</p>
 
-    <section class="product-menu" aria-label="Product categories">
-      <h2>Browse the menu</h2>
-      <div class="filter-buttons" role="group" aria-label="Filter products">
-        <button type="button" class="filter-button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-button" data-filter="bread" aria-pressed="false">Breads</button>
-        <button type="button" class="filter-button" data-filter="pastry" aria-pressed="false">Pastries</button>
-        <button type="button" class="filter-button" data-filter="cake" aria-pressed="false">Cakes</button>
-      </div>
+    <div class="filters" aria-label="Filter products">
+      <button class="filter-button active" type="button" data-filter="all">All</button>
+      <button class="filter-button" type="button" data-filter="bread">Breads</button>
+      <button class="filter-button" type="button" data-filter="pastry">Pastries</button>
+      <button class="filter-button" type="button" data-filter="cake">Cakes</button>
+    </div>
 
-      <div class="product-grid">
-        <article class="product-card" data-category="bread">
-          <figure>
-            <picture>
-              <source srcset="sourdough-loaf_c.png" media="(min-width: 768px)">
-              <img src="sourdough-loaf_c.png" alt="Golden crusty sourdough loaf cooling on a rack" loading="lazy">
-            </picture>
-            <figcaption>Slow-fermented and baked fresh each morning.</figcaption>
-          </figure>
-          <h3>House Sourdough</h3>
-          <p>A crisp crust, a chewy center, and a gentle tang.</p>
-        </article>
+    <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
 
-        <article class="product-card" data-category="bread">
-          <figure>
-            <picture>
-              <source srcset="country-bread_c.png" media="(min-width: 768px)">
-              <img src="country-bread_c.png" alt="Rustic country bread with a flour-dusted crust" loading="lazy">
-            </picture>
-            <figcaption>A hearty loaf for sharing at the table.</figcaption>
-          </figure>
-          <h3>Country Loaf</h3>
-          <p>Our everyday loaf, made with a blend of wholesome flours.</p>
-        </article>
+    <div class="product-grid">
+      <article class="product-card" data-category="bread">
+        <img src="images/bakery-bread_c.png"
+             alt="Freshly baked loaves of bread">
+        <div>
+          <h2>Breads</h2>
+          <p>Fresh loaves, including our popular Signature Loaf.</p>
+          <p class="price">Sample price: $4–$10 per loaf</p>
+        </div>
+      </article>
 
-        <article class="product-card" data-category="pastry">
-          <figure>
-            <picture>
-              <source srcset="croissant_c.png" media="(min-width: 768px)">
-              <img src="croissant_c.png" alt="Flaky, golden butter croissant" loading="lazy">
-            </picture>
-            <figcaption>Layered by hand and baked until golden.</figcaption>
-          </figure>
-          <h3>Butter Croissant</h3>
-          <p>Light, flaky layers with rich butter in every bite.</p>
-        </article>
+      <article class="product-card" data-category="pastry">
+        <img src="images/bakery-feature-small_c.png"
+             alt="A freshly baked bakery treat">
+        <div>
+          <h2>Pastries</h2>
+          <p>A sweet treat for a morning stop or afternoon break.</p>
+          <p class="price">Sample price: $2–$6 per pastry</p>
+        </div>
+      </article>
 
-        <article class="product-card" data-category="pastry">
-          <figure>
-            <picture>
-              <source srcset="cinnamon-roll_c.png" media="(min-width: 768px)">
-              <img src="cinnamon-roll_c.png" alt="Fresh cinnamon roll topped with a light glaze" loading="lazy">
-            </picture>
-            <figcaption>A cozy favorite, made fresh for the morning.</figcaption>
-          </figure>
-          <h3>Cinnamon Roll</h3>
-          <p>Soft dough rolled with cinnamon sugar and finished with glaze.</p>
-        </article>
+      <article class="product-card" data-category="cake">
+        <img src="images/bakery-feature-large_c.png"
+             alt="A featured baked good from the bakery">
+        <div>
+          <h2>Cakes</h2>
+          <p>Ask us about cakes for birthdays and celebrations.</p>
+          <p class="price">Sample price: $20–$60 per cake</p>
+        </div>
+      </article>
+    </div>
 
-        <article class="product-card" data-category="cake">
-          <figure>
-            <picture>
-              <source srcset="chocolate-cake_c.png" media="(min-width: 768px)">
-              <img src="chocolate-cake_c.png" alt="Slice of chocolate cake with chocolate frosting" loading="lazy">
-            </picture>
-            <figcaption>Rich chocolate cake for celebrations or just because.</figcaption>
-          </figure>
-          <h3>Chocolate Cake</h3>
-          <p>Moist cocoa layers with smooth chocolate frosting.</p>
-        </article>
-
-        <article class="product-card" data-category="cake">
-          <figure>
-            <picture>
-              <source srcset="berry-tart_c.png" media="(min-width: 768px)">
-              <img src="berry-tart_c.png" alt="Fruit tart topped with fresh seasonal berries" loading="lazy">
-            </picture>
-            <figcaption>Seasonal fruit nestled in a crisp pastry shell.</figcaption>
-          </figure>
-          <h3>Seasonal Berry Tart</h3>
-          <p>A buttery shell filled with cream and topped with fresh berries.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="preorder-callout">
-      <h2>Planning a gathering?</h2>
-      <p>Contact us to ask about availability or place a pre-order.</p>
-      <a class="button" href="contact.html">Contact &amp; Pre-Orders</a>
-    </section>
+    <p class="small-note">
+      Prices are examples only. Contact the bakery to confirm current prices and availability.
+    </p>
+    <a class="button" href="contact.html">Ask about a pre-order</a>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 North Star Bakery</p>
-    <p>Made fresh with care in our neighborhood.</p>
+  <footer>
+    <p>North Star Bakery · <a href="contact.html">Contact us</a></p>
   </footer>
 </body>
 </html>
