@@ -31,9 +31,7 @@ a {
   color: var(--brown);
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   color: var(--brown);
   line-height: 1.2;
 }
@@ -53,7 +51,6 @@ h2 {
   gap: 0.75rem;
   padding: 1rem;
   background: var(--brown);
-  color: var(--cream);
 }
 
 .site-logo {
