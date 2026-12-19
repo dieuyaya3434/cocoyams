@@ -1,44 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about North Star Bakery and our neighborhood baking tradition.">
   <title>About | North Star Bakery</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <img src="images/bakery-logo.png" alt="North Star Bakery logo">
-      <span>North Star Bakery</span>
-    </a>
+    <a class="site-logo" href="index.html">North Star Bakery</a>
+
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="products.html">Our Products</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="contact.html">Contact &amp; Pre-Orders</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Our Products</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact &amp; Pre-Orders</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main class="content-section">
-    <p class="eyebrow">A neighborhood bakery</p>
-    <h1>About North Star Bakery</h1>
-    <img class="about-image" src="images/bakery-storefront.jpg"
-         alt="The North Star Bakery storefront">
+  <main>
+    <section class="page-intro">
+      <h1>About North Star</h1>
+      <p>
+        A neighborhood bakery with a simple aim: make good things, and make
+        people feel welcome.
+      </p>
+    </section>
 
-    <section>
-      <h2>Our story</h2>
-      <p>North Star Bakery brings fresh breads, pastries, and cakes to the neighborhood. We want every visit to feel welcoming, whether you’re stopping in for a treat or planning a celebration.</p>
+    <section class="split-section">
+      <div>
+        <h2>Made with care</h2>
+        <p>
+          North Star Bakery brings together familiar recipes, fresh ingredients,
+          and the pleasure of sharing food. Our small-batch approach lets us
+          focus on each loaf, pastry, and cake.
+        </p>
+        <p>
+          Whether you’re picking up your everyday bread or ordering for a
+          celebration, we’re glad you’re here.
+        </p>
+      </div>
+
+      <figure class="content-image">
+        <img
+          src="./bakery-interior_c.png"
+          alt="Warm interior of a neighborhood bakery"
+          loading="lazy">
+        <figcaption>A welcoming place for fresh baking and good company.</figcaption>
+      </figure>
     </section>
-    <section>
-      <h2>Made for everyday moments</h2>
-      <p>Our bakery offers familiar favorites and special-occasion treats. Ask our team about ingredients, availability, or planning a pre-order.</p>
+
+    <section class="callout">
+      <h2>Come visit or get in touch</h2>
+      <p>We’d be happy to help with product questions and pre-orders.</p>
+      <a class="button" href="contact.html">Contact the Bakery</a>
     </section>
-    <a class="button" href="contact.html">Get in touch</a>
   </main>
 
-  <footer><p>North Star Bakery · <a href="contact.html">Contact us</a></p></footer>
+  <footer class="site-footer">
+    <p>&copy; 2026 North Star Bakery</p>
+    <p>Made fresh with care in our neighborhood.</p>
+  </footer>
 </body>
 </html>
