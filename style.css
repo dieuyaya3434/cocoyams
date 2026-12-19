@@ -9,6 +9,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--cream);
@@ -38,6 +42,10 @@ h1 {
   font-size: clamp(2.2rem, 8vw, 3.8rem);
 }
 
+h2 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
 .site-header {
   display: flex;
   flex-direction: column;
@@ -45,6 +53,7 @@ h1 {
   gap: 0.75rem;
   padding: 1rem;
   background: var(--brown);
+  color: var(--cream);
 }
 
 .site-logo {
@@ -85,8 +94,8 @@ main {
 .split-section {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   align-items: center;
+  gap: 1.5rem;
   padding: 2.5rem 0;
 }
 
@@ -141,7 +150,12 @@ figcaption {
   padding: 1rem;
   border: 1px solid var(--peach);
   border-radius: 0.6rem;
-  background: #fff;
+  background: var(--cream);
+}
+
+.feature-card h3,
+.product-card h3 {
+  margin-top: 0.25rem;
 }
 
 .product-card figure {
@@ -256,7 +270,7 @@ textarea {
   padding: 0.7rem;
   border: 1px solid var(--brown);
   border-radius: 0.3rem;
-  background: #fff;
+  background: var(--cream);
   color: var(--charcoal);
   font: inherit;
 }
@@ -316,5 +330,9 @@ textarea {
 
   .page-intro {
     padding-top: 3rem;
+  }
+
+  .callout {
+    padding: 2rem;
   }
 }
