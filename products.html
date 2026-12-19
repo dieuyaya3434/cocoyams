@@ -1,1 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products | North Star Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/bakery-logo.png" alt="North Star Bakery logo">
+      <span>North Star Bakery</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html" aria-current="page">Our Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact &amp; Pre-Orders</a>
+    </nav>
+  </header>
+
+  <main class="content-section">
+    <p class="eyebrow">Made with care</p>
+    <h1>Our Products</h1>
+    <p>Browse our bakery favorites. Selection and availability may vary, so contact us about a specific item.</p>
+
+    <div class="filters" aria-label="Filter products">
+      <button class="filter-button active" type="button" data-filter="all">All</button>
+      <button class="filter-button" type="button" data-filter="bread">Breads</button>
+      <button class="filter-button" type="button" data-filter="pastry">Pastries</button>
+      <button class="filter-button" type="button" data-filter="cake">Cakes</button>
+    </div>
+    <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
+
+    <div class="product-grid">
+      <article class="product-card" data-category="bread">
+        <img src="images/bakery-bread.jpg" alt="Freshly baked loaves of bread">
+        <div><h2>Breads</h2><p>Fresh loaves, including our popular Signature Loaf.</p>
+          <p class="price">Sample price: $4–$10 per loaf</p></div>
+      </article>
+      <article class="product-card" data-category="pastry">
+        <img src="images/bakery-feature-small.jpg" alt="A freshly baked bakery treat">
+        <div><h2>Pastries</h2><p>A sweet treat for a morning stop or afternoon break.</p>
+          <p class="price">Sample price: $2–$6 per pastry</p></div>
+      </article>
+      <article class="product-card" data-category="cake">
+        <img src="images/bakery-feature-large.jpg" alt="A featured baked good from the bakery">
+        <div><h2>Cakes</h2><p>Ask us about cakes for birthdays and celebrations.</p>
+          <p class="price">Sample price: $20–$60 per cake</p></div>
+      </article>
+    </div>
+
+    <p class="small-note">Prices are examples only. Contact the bakery to confirm current prices and availability.</p>
+    <a class="button" href="contact.html">Ask about a pre-order</a>
+  </main>
+
+  <footer><p>North Star Bakery · <a href="contact.html">Contact us</a></p></footer>
+</body>
+</html>
 
