@@ -1,68 +1,58 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // Product category filters
-  const filterButtons = document.querySelectorAll(".filter-button");
-  const productCards = document.querySelectorAll(".product-card");
+"use strict";
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selectedFilter = button.dataset.filter;
+// Product category filters
+const filterButtons = document.querySelectorAll(".filter-button");
+const productCards = document.querySelectorAll(".product-card");
 
-      filterButtons.forEach((filterButton) => {
-        filterButton.setAttribute(
-          "aria-pressed",
-          String(filterButton === button)
-        );
-      });
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedCategory = button.dataset.filter;
 
-      productCards.forEach((card) => {
-        const showCard =
-          selectedFilter === "all" ||
-          card.dataset.category === selectedFilter;
+    filterButtons.forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
 
-        card.hidden = !showCard;
-      });
+    productCards.forEach((card) => {
+      const matches =
+        selectedCategory === "all" ||
+        card.dataset.category === selectedCategory;
+
+      card.hidden = !matches;
     });
   });
-
-  // Save contact form submissions in this browser
-  const contactForm = document.querySelector("#contact-form");
-  const formStatus = document.querySelector("#form-status");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!contactForm.reportValidity()) {
-        return;
-      }
-
-      const formData = new FormData(contactForm);
-      const request = Object.fromEntries(formData.entries());
-      request.savedAt = new Date().toISOString();
-
-      try {
-        const savedRequests = JSON.parse(
-          localStorage.getItem("northStarRequests") || "[]"
-        );
-
-        savedRequests.push(request);
-        localStorage.setItem(
-          "northStarRequests",
-          JSON.stringify(savedRequests)
-        );
-
-        if (formStatus) {
-          formStatus.textContent =
-            "Your request has been saved in this browser.";
-        }
-
-        contactForm.reset();
-      } catch {
-        if (formStatus) {
-          formStatus.textContent =
-            "The request could not be saved in this browser.";
-        }
-      }
-    });
-  }
 });
+
+// Demo form storage in this browser
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+
+if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    const formData = new FormData(contactForm);
+    const request = Object.fromEntries(formData.entries());
+    request.savedAt = new Date().toISOString();
+
+    try {
+      const savedRequests = JSON.parse(
+        localStorage.getItem("northStarBakeryRequests") || "[]"
+      );
+
+      savedRequests.push(request);
+      localStorage.setItem(
+        "northStarBakeryRequests",
+        JSON.stringify(savedRequests)
+      );
+
+      contactForm.reset();
+      formStatus.textContent =
+        "Your request was saved in this browser. This demo does not send it to the bakery.";
+    } catch (error) {
+      formStatus.textContent =
+        "The request could not be saved. Check your browser’s local storage settings.";
+    }
+  });
+}
