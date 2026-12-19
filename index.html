@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Welcome to North Star Bakery, your neighborhood stop for fresh breads, pastries, and cakes.">
-  <title>North Star Bakery | Freshly Baked Every Day</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Fresh breads, pastries, and cakes from North Star Bakery.">
+  <title>North Star Bakery | Home</title>
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html" aria-label="North Star Bakery home">North Star Bakery</a>
+    <a class="site-logo" href="index.html">North Star Bakery</a>
+
     <nav aria-label="Main navigation">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -35,18 +36,17 @@
       <figure class="hero-image">
         <picture>
           <source
-            srcset="bakery-storefront_c.png"
+            srcset="./bakery-storefront_c.png"
             media="(min-width: 768px)">
           <img
-            src="bakery-storefront_c.png"
-            alt="The welcoming storefront of North Star Bakery"
-            fetchpriority="high">
+            src="./bakery-storefront_c.png"
+            alt="The welcoming storefront of North Star Bakery">
         </picture>
         <figcaption>Fresh baking and a friendly welcome, every day.</figcaption>
       </figure>
     </section>
 
-    <section class="welcome-section">
+    <section class="content-section">
       <h2>Good things are baking</h2>
       <p>
         From slow-fermented loaves to buttery pastries, our menu is made for
@@ -71,17 +71,17 @@
       </div>
     </section>
 
-    <section class="audio-section">
+    <section class="content-section">
       <h2>A welcome from the bakery</h2>
       <p>Listen to a short welcome from our team.</p>
+
       <audio controls>
-        <source src="bakery-welcome_c.mp3" type="audio/mpeg">
-        Your browser does not support audio playback. Please visit us in person
-        or contact the bakery for more information.
+        <source src="./bakery-welcome_c.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
       </audio>
     </section>
 
-    <section class="preorder-callout">
+    <section class="callout">
       <h2>Need something for a special occasion?</h2>
       <p>Get in touch to ask about availability or place a pre-order.</p>
       <a class="button" href="contact.html">Contact &amp; Pre-Orders</a>
