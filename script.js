@@ -15,16 +15,16 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       productCards.forEach((card) => {
-        const matches =
+        const showCard =
           selectedFilter === "all" ||
           card.dataset.category === selectedFilter;
 
-        card.hidden = !matches;
+        card.hidden = !showCard;
       });
     });
   });
 
-  // Contact form: save valid submissions in this browser
+  // Save contact form submissions in this browser
   const contactForm = document.querySelector("#contact-form");
   const formStatus = document.querySelector("#form-status");
 
@@ -51,12 +51,17 @@ document.addEventListener("DOMContentLoaded", () => {
           JSON.stringify(savedRequests)
         );
 
-        formStatus.textContent =
-          "Your request has been saved in this browser.";
+        if (formStatus) {
+          formStatus.textContent =
+            "Your request has been saved in this browser.";
+        }
+
         contactForm.reset();
-      } catch (error) {
-        formStatus.textContent =
-          "The request could not be saved in this browser.";
+      } catch {
+        if (formStatus) {
+          formStatus.textContent =
+            "The request could not be saved in this browser.";
+        }
       }
     });
   }
