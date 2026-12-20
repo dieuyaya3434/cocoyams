@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta
     name="description"
-    content="Fresh bread and bakery favorites from The Little Bakery."
+    content="Discover fresh bread and bakery favorites from The Little Bakery."
   >
-  <title>Fresh Bread | The Little Bakery</title>
+  <title>The Little Bakery</title>
 
   <style>
     :root {
@@ -36,10 +36,35 @@
       color: var(--white);
     }
 
+    .header-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
     .brand {
       margin: 0;
       font-size: 1.4rem;
       font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      text-decoration: underline;
     }
 
     main {
@@ -87,12 +112,6 @@
       font-size: 2rem;
     }
 
-    .price {
-      color: var(--rust);
-      font-size: 1.4rem;
-      font-weight: bold;
-    }
-
     .button {
       display: inline-block;
       margin-top: 0.75rem;
@@ -123,8 +142,9 @@
       box-shadow: 0 5px 18px rgb(77 48 35 / 8%);
     }
 
-    .feature-card h3 {
+    .feature-card h2 {
       margin-bottom: 0.25rem;
+      font-size: 1.25rem;
     }
 
     .feature-card p {
@@ -154,6 +174,11 @@
     }
 
     @media (max-width: 500px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .features {
         grid-template-columns: 1fr;
       }
@@ -163,30 +188,38 @@
 
 <body>
   <header>
-    <p class="brand">The Little Bakery</p>
+    <div class="header-inner">
+      <p class="brand">The Little Bakery</p>
+
+      <nav aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./products.html">Products</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title">Fresh from the oven</h1>
-      <p>Small-batch baking, made with care every day.</p>
+      <p>Discover the bakery’s breads and daily favorites.</p>
     </section>
 
-    <section class="product" aria-labelledby="bread-title">
+    <section class="product" aria-labelledby="product-title">
       <img
         class="product-image"
         src="./bakery-signature-loaf_c.png"
-        alt="The bakery's signature loaf of bread"
+        alt="The bakery's signature loaf"
       >
 
       <div class="product-info">
-        <h2 id="bread-title">Signature Loaf</h2>
+        <h2 id="product-title">Signature Loaf</h2>
         <p>
-          A golden crust and a soft, flavorful center. Baked fresh in small
-          batches for your table.
+          Baked fresh for the day. Contact the bakery for current availability
+          and pricing.
         </p>
-        <p class="price">$8.00</p>
-        <a class="button" href="contact.html">Ask about availability</a>
+        <a class="button" href="./contact.html">Contact the bakery</a>
       </div>
     </section>
 
@@ -194,31 +227,31 @@
       <article class="feature-card">
         <img
           src="./bakery-feature-large_c.png"
-          alt="Freshly baked bakery goods"
+          alt="A selection of bakery products"
           loading="lazy"
         >
-        <h3>Baked fresh daily</h3>
-        <p>We make our breads in small batches throughout the day.</p>
+        <h2>Freshly baked</h2>
+        <p>Explore the bakery’s freshly made favorites.</p>
       </article>
 
       <article class="feature-card">
         <img
           src="./bakery-feature-small_c.png"
-          alt="A close-up of a bakery favorite"
+          alt="A bakery product shown up close"
           loading="lazy"
         >
-        <h3>Made with care</h3>
-        <p>Careful preparation and quality ingredients go into every bake.</p>
+        <h2>Bakery favorites</h2>
+        <p>See more of the products made at the bakery.</p>
       </article>
 
       <article class="feature-card">
         <img
           src="./bakery-storefront_c.png"
-          alt="The exterior of The Little Bakery"
+          alt="The bakery storefront"
           loading="lazy"
         >
-        <h3>Visit the bakery</h3>
-        <p>Stop by and see what’s fresh today.</p>
+        <h2>Visit us</h2>
+        <p>Use the contact page to ask about visiting or placing an order.</p>
       </article>
     </section>
   </main>
