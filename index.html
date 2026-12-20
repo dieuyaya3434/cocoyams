@@ -3,80 +3,145 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Fresh breads, pastries, and cakes from North Star Bakery.">
-  <title>North Star Bakery | Home</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Our Products | Bakery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #49382d;
+      background: #fffdf9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      color: #6f6259;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filters a {
+      padding: 7px 12px;
+      border: 1px solid #d6c8b8;
+      border-radius: 5px;
+      color: #49382d;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .filters a:first-child {
+      background: #d99a62;
+      border-color: #d99a62;
+      color: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      overflow: hidden;
+      border: 1px solid #eee5db;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .product img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #f2eee9;
+    }
+
+    .product-info {
+      padding: 14px;
+    }
+
+    .product h2 {
+      margin: 0 0 7px;
+      font-size: 18px;
+    }
+
+    .product p {
+      margin: 0;
+      color: #6f6259;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 700px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .product img {
+        height: 220px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="index.html">North Star Bakery</a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="products.html">Our Products</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact &amp; Pre-Orders</a></li>
-      </ul>
-    </nav>
-  </header>
-
   <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Your neighborhood bakery</p>
-        <h1>A little warmth, fresh from the oven.</h1>
-        <p>Find your daily bread, a flaky pastry, or something sweet to share. We bake in small batches and welcome you to stop by.</p>
-        <a class="button" href="products.html">Explore our products</a>
-      </div>
+    <h1>Our Products</h1>
+    <p class="intro">Browse our freshly baked breads, pastries, and cakes.</p>
 
-      <figure class="hero-image">
-        <picture>
-          <source srcset="bakery-storefront_c.png" media="(min-width: 768px)">
-          <img src="bakery-storefront_c.png" alt="The welcoming storefront of North Star Bakery">
-        </picture>
-        <figcaption>Fresh baking and a friendly welcome, every day.</figcaption>
-      </figure>
-    </section>
+    <nav class="filters" aria-label="Product categories">
+      <a href="#products">All</a>
+      <a href="#breads">Breads</a>
+      <a href="#pastries">Pastries</a>
+      <a href="#cakes">Cakes</a>
+    </nav>
 
-    <section class="content-section">
-      <h2>Good things are baking</h2>
-      <p>From slow-fermented loaves to buttery pastries, our menu is made for everyday treats and special moments alike.</p>
-      <div class="feature-list">
-        <article class="feature-card">
-          <h3>Baked fresh</h3>
-          <p>We prepare our favorites in small batches throughout the day.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Made for sharing</h3>
-          <p>Bring home a loaf, pick up a treat, or plan something special.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Right around the corner</h3>
-          <p>We’re proud to be part of the neighborhood. Come say hello.</p>
-        </article>
-      </div>
-    </section>
+    <section class="products" id="products" aria-label="Bakery products">
+      <article class="product" id="breads">
+        <img src="bakery-bread_c.png" alt="Freshly baked bread">
+        <div class="product-info">
+          <h2>Breads</h2>
+          <p>Fresh breads baked daily. Ask us about today’s selection.</p>
+        </div>
+      </article>
 
-    <section class="content-section">
-      <h2>A welcome from the bakery</h2>
-      <p>Listen to a short welcome from our team.</p>
-      <audio controls>
-        <source src="bakery-welcome_c.mp3" type="audio/mpeg">
-        Your browser does not support audio playback.
-      </audio>
-    </section>
+      <article class="product" id="pastries">
+        <img src="bakery-feature-large_c.png" alt="Fresh bakery pastries">
+        <div class="product-info">
+          <h2>Pastries</h2>
+          <p>Sweet treats and flaky pastries, baked fresh for you.</p>
+        </div>
+      </article>
 
-    <section class="callout">
-      <h2>Need something for a special occasion?</h2>
-      <p>Get in touch to ask about availability or place a pre-order.</p>
-      <a class="button" href="contact.html">Contact &amp; pre-orders</a>
+      <article class="product" id="cakes">
+        <img src="bakery-feature-small_c.png" alt="Bakery cakes">
+        <div class="product-info">
+          <h2>Cakes</h2>
+          <p>Ask us about available cakes and custom orders.</p>
+        </div>
+      </article>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>&copy; 2026 North Star Bakery</p>
-    <p>Made fresh with care in our neighborhood.</p>
-  </footer>
 </body>
 </html>
