@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Freshly baked bread and bakery favorites.">
+  <meta
+    name="description"
+    content="Fresh bread and bakery favorites from The Little Bakery."
+  >
   <title>Fresh Bread | The Little Bakery</title>
 
   <style>
@@ -12,7 +15,7 @@
       --brown: #4d3023;
       --rust: #a64b2a;
       --muted: #735f53;
-      --card: #ffffff;
+      --white: #ffffff;
     }
 
     * {
@@ -30,12 +33,13 @@
     header {
       padding: 1rem 5%;
       background: var(--brown);
-      color: white;
+      color: var(--white);
     }
 
     .brand {
       margin: 0;
       font-size: 1.4rem;
+      font-weight: bold;
     }
 
     main {
@@ -65,12 +69,13 @@
       gap: 2rem;
       align-items: center;
       padding: 1.5rem;
-      background: var(--card);
+      background: var(--white);
       border-radius: 16px;
       box-shadow: 0 8px 24px rgb(77 48 35 / 10%);
     }
 
-    .product img {
+    .product-image,
+    .feature-card img {
       display: block;
       width: 100%;
       height: auto;
@@ -94,21 +99,26 @@
       padding: 0.75rem 1.25rem;
       border-radius: 6px;
       background: var(--rust);
-      color: white;
-      text-decoration: none;
+      color: var(--white);
       font-weight: bold;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus {
+      background: var(--brown);
     }
 
     .features {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
       margin-top: 2rem;
     }
 
     .feature-card {
       padding: 1rem;
-      background: var(--card);
+      background: var(--white);
       border-radius: 12px;
       box-shadow: 0 5px 18px rgb(77 48 35 / 8%);
     }
@@ -125,12 +135,25 @@
     footer {
       padding: 1.5rem 5%;
       background: var(--brown);
-      color: white;
+      color: var(--white);
       text-align: center;
     }
 
-    @media (max-width: 700px) {
-      .product,
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 750px) {
+      .product {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
       .features {
         grid-template-columns: 1fr;
       }
@@ -151,18 +174,19 @@
 
     <section class="product" aria-labelledby="bread-title">
       <img
-        src="./bakery-bread_c.png"
-        alt="Freshly baked artisan bread"
+        class="product-image"
+        src="./bakery-signature-loaf_c.png"
+        alt="The bakery's signature loaf of bread"
       >
 
       <div class="product-info">
-        <h2 id="bread-title">Artisan Country Bread</h2>
+        <h2 id="bread-title">Signature Loaf</h2>
         <p>
-          A golden crust, a soft chewy center, and a slow-fermented flavor.
-          Baked fresh for your table.
+          A golden crust and a soft, flavorful center. Baked fresh in small
+          batches for your table.
         </p>
         <p class="price">$8.00</p>
-        <a class="button" href="mailto:hello@example.com">Ask about availability</a>
+        <a class="button" href="contact.html">Ask about availability</a>
       </div>
     </section>
 
@@ -170,7 +194,7 @@
       <article class="feature-card">
         <img
           src="./bakery-feature-large_c.png"
-          alt="A selection of freshly baked bakery goods"
+          alt="Freshly baked bakery goods"
           loading="lazy"
         >
         <h3>Baked fresh daily</h3>
@@ -180,11 +204,21 @@
       <article class="feature-card">
         <img
           src="./bakery-feature-small_c.png"
-          alt="A close-up of a bakery treat"
+          alt="A close-up of a bakery favorite"
           loading="lazy"
         >
-        <h3>Simple ingredients</h3>
-        <p>Good ingredients and careful baking make all the difference.</p>
+        <h3>Made with care</h3>
+        <p>Careful preparation and quality ingredients go into every bake.</p>
+      </article>
+
+      <article class="feature-card">
+        <img
+          src="./bakery-storefront_c.png"
+          alt="The exterior of The Little Bakery"
+          loading="lazy"
+        >
+        <h3>Visit the bakery</h3>
+        <p>Stop by and see what’s fresh today.</p>
       </article>
     </section>
   </main>
