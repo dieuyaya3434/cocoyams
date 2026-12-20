@@ -1,6 +1,6 @@
 "use strict";
 
-// Product category filters
+// Filter product cards by category
 const filterButtons = document.querySelectorAll(".filter-button");
 const productCards = document.querySelectorAll(".product-card");
 
@@ -13,17 +13,15 @@ filterButtons.forEach((button) => {
     });
 
     productCards.forEach((card) => {
-      const matches =
-        selectedCategory === "all" ||
-        card.dataset.category === selectedCategory;
-
-      card.hidden = !matches;
+      card.hidden =
+        selectedCategory !== "all" &&
+        card.dataset.category !== selectedCategory;
     });
   });
 });
 
-// Demo form storage in this browser
-const contactForm = document.querySelector("#contact-form");
+// Save contact or pre-order requests in this browser
+const contactForm = document.querySelector("#order-form, #contact-form");
 const formStatus = document.querySelector("#form-status");
 
 if (contactForm && formStatus) {
@@ -32,27 +30,27 @@ if (contactForm && formStatus) {
 
     if (!contactForm.reportValidity()) return;
 
-    const formData = new FormData(contactForm);
-    const request = Object.fromEntries(formData.entries());
+    const request = Object.fromEntries(new FormData(contactForm).entries());
     request.savedAt = new Date().toISOString();
 
     try {
-      const savedRequests = JSON.parse(
+      const stored = JSON.parse(
         localStorage.getItem("northStarBakeryRequests") || "[]"
       );
+      const requests = Array.isArray(stored) ? stored : [];
 
-      savedRequests.push(request);
+      requests.push(request);
       localStorage.setItem(
         "northStarBakeryRequests",
-        JSON.stringify(savedRequests)
+        JSON.stringify(requests)
       );
 
       contactForm.reset();
       formStatus.textContent =
         "Your request was saved in this browser. This demo does not send it to the bakery.";
-    } catch (error) {
+    } catch {
       formStatus.textContent =
-        "The request could not be saved. Check your browser’s local storage settings.";
+        "The request could not be saved in this browser.";
     }
   });
 }
