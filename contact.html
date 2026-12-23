@@ -26,28 +26,57 @@
     <h1>Contact &amp; Pre-Orders</h1>
     <p>This demo saves a request in this browser only; it does not send it to the bakery.</p>
 
-    <form id="order-form">
+    <form id="order-form" novalidate>
       <fieldset>
         <legend>Your contact and request</legend>
 
         <label for="name">Name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          aria-describedby="name-error"
+        >
+        <span class="error" id="name-error"></span>
 
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          aria-describedby="email-error"
+        >
+        <span class="error" id="email-error"></span>
 
         <label for="request-type">Request type</label>
-        <select id="request-type" name="requestType" required>
+        <select
+          id="request-type"
+          name="requestType"
+          required
+          aria-describedby="request-type-error"
+        >
           <option value="">Choose one</option>
           <option value="Pre-order">Pre-order</option>
           <option value="General question">General question</option>
         </select>
+        <span class="error" id="request-type-error"></span>
 
         <label for="pickup-date">Requested pickup date (if applicable)</label>
         <input id="pickup-date" name="pickupDate" type="date">
 
         <label for="details">What would you like to order or ask about?</label>
-        <textarea id="details" name="details" rows="5" required></textarea>
+        <textarea
+          id="details"
+          name="details"
+          rows="5"
+          required
+          aria-describedby="details-error"
+        ></textarea>
+        <span class="error" id="details-error"></span>
 
         <button class="button" type="submit">Save request on this device</button>
         <p id="form-status" role="status" aria-live="polite"></p>
