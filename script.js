@@ -1,56 +1,54 @@
-"use strict";
-
-// Filter product cards by category
+// Filter product cards and remember the selected category
 const filterButtons = document.querySelectorAll(".filter-button");
 const productCards = document.querySelectorAll(".product-card");
+const storageKey = "northStarBakeryProductFilter";
+
+function applyFilter(category) {
+  const activeButton = [...filterButtons].find(
+    (button) => button.dataset.filter === category
+  );
+
+  // Fall back to "all" if the saved category isn't available
+  const selectedButton =
+    activeButton ||
+    [...filterButtons].find((button) => button.dataset.filter === "all");
+
+  if (!selectedButton) return;
+
+  const selectedCategory = selectedButton.dataset.filter;
+
+  filterButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button === selectedButton));
+  });
+
+  productCards.forEach((card) => {
+    card.hidden =
+      selectedCategory !== "all" &&
+      card.dataset.category !== selectedCategory;
+  });
+}
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const selectedCategory = button.dataset.filter;
+    const category = button.dataset.filter;
 
-    filterButtons.forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
+    try {
+      localStorage.setItem(storageKey, category);
+    } catch {
+      // Filtering still works if browser storage is unavailable.
+    }
 
-    productCards.forEach((card) => {
-      card.hidden =
-        selectedCategory !== "all" &&
-        card.dataset.category !== selectedCategory;
-    });
+    applyFilter(category);
   });
 });
 
-// Save contact or pre-order requests in this browser
-const contactForm = document.querySelector("#order-form, #contact-form");
-const formStatus = document.querySelector("#form-status");
+let savedCategory = "all";
 
-if (contactForm && formStatus) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!contactForm.reportValidity()) return;
-
-    const request = Object.fromEntries(new FormData(contactForm).entries());
-    request.savedAt = new Date().toISOString();
-
-    try {
-      const stored = JSON.parse(
-        localStorage.getItem("northStarBakeryRequests") || "[]"
-      );
-      const requests = Array.isArray(stored) ? stored : [];
-
-      requests.push(request);
-      localStorage.setItem(
-        "northStarBakeryRequests",
-        JSON.stringify(requests)
-      );
-
-      contactForm.reset();
-      formStatus.textContent =
-        "Your request was saved in this browser. This demo does not send it to the bakery.";
-    } catch {
-      formStatus.textContent =
-        "The request could not be saved in this browser.";
-    }
-  });
+try {
+  savedCategory = localStorage.getItem(storageKey) || "all";
+} catch {
+  // Use "all" if browser storage is unavailable.
 }
+
+applyFilter(savedCategory);
+
