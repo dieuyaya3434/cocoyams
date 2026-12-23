@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact &amp; Pre-Orders | North Star Bakery</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+
+  <style>
+    .error {
+      display: block;
+      color: #a12f20;
+      font-size: 0.9rem;
+      margin: 0.25rem 0 0.6rem;
+    }
+
+    [aria-invalid="true"] {
+      border: 2px solid #a12f20;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -36,7 +48,6 @@
           name="name"
           type="text"
           autocomplete="name"
-          required
           aria-describedby="name-error"
         >
         <span class="error" id="name-error"></span>
@@ -47,7 +58,6 @@
           name="email"
           type="email"
           autocomplete="email"
-          required
           aria-describedby="email-error"
         >
         <span class="error" id="email-error"></span>
@@ -56,7 +66,6 @@
         <select
           id="request-type"
           name="requestType"
-          required
           aria-describedby="request-type-error"
         >
           <option value="">Choose one</option>
@@ -73,7 +82,6 @@
           id="details"
           name="details"
           rows="5"
-          required
           aria-describedby="details-error"
         ></textarea>
         <span class="error" id="details-error"></span>
@@ -87,5 +95,76 @@
   <footer>
     <p>North Star Bakery · <a href="./index.html">Return home</a></p>
   </footer>
+
+  <script>
+    const orderForm = document.querySelector("#order-form");
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = orderForm.elements.name.value.trim();
+      const email = orderForm.elements.email.value.trim();
+      const requestType = orderForm.elements.requestType.value;
+      const details = orderForm.elements.details.value.trim();
+
+      const errors = {
+        name: name ? "" : "Please enter your name.",
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+          ? ""
+          : "Please enter a valid email address.",
+        "request-type": requestType ? "" : "Please choose a request type.",
+        details: details ? "" : "Please enter details about your request."
+      };
+
+      Object.entries(errors).forEach(([field, message]) => {
+        document.querySelector(`#${field}-error`).textContent = message;
+        document.querySelector(`#${field}`).setAttribute(
+          "aria-invalid",
+          String(Boolean(message))
+        );
+      });
+
+      const hasErrors = Object.values(errors).some((message) => message);
+      const status = document.querySelector("#form-status");
+
+      if (hasErrors) {
+        status.textContent = "Please correct the highlighted fields.";
+        return;
+      }
+
+      const request = {
+        name,
+        email,
+        requestType,
+        pickupDate: orderForm.elements.pickupDate.value,
+        details
+      };
+
+      try {
+        const requests = JSON.parse(
+          localStorage.getItem("northStarBakeryRequests") || "[]"
+        );
+
+        requests.push(request);
+        localStorage.setItem(
+          "northStarBakeryRequests",
+          JSON.stringify(requests)
+        );
+
+        status.textContent = "Request saved on this device.";
+        orderForm.reset();
+
+        document.querySelectorAll(".error").forEach((element) => {
+          element.textContent = "";
+        });
+
+        orderForm.querySelectorAll("[aria-invalid]").forEach((element) => {
+          element.removeAttribute("aria-invalid");
+        });
+      } catch {
+        status.textContent = "Could not save the request in this browser.";
+      }
+    });
+  </script>
 </body>
 </html>
