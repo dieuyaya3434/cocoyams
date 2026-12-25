@@ -3,63 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact Hearth &amp; Crumb Bakery.">
-  <title>Contact | Hearth &amp; Crumb Bakery</title>
+  <title>Contact | The Little Bakery</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="./index.html">
-      <img src="./bakery-logo_c.png" alt="Hearth &amp; Crumb Bakery">
-      <span>Hearth &amp; Crumb</span>
+      <img src="./bakery-logo_c.png" alt="The Little Bakery">
     </a>
+
     <nav aria-label="Main navigation">
       <a href="./index.html">Home</a>
-      <a href="./about.html">About</a>
       <a href="./products.html">Products</a>
-      <a href="./contact.html" aria-current="page">Contact</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="page-intro">
-      <p class="eyebrow">We'd love to hear from you</p>
-      <h1>Get in touch</h1>
-      <p>Send us a note using the form below. Fields marked required must be completed.</p>
-    </section>
+  <main class="page">
+    <h1>Contact us</h1>
+    <p>Send us a message using the form below.</p>
 
-    <section class="section contact-layout">
-      <form id="contact-form" class="contact-form">
-        <div class="form-field">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-        </div>
+    <div class="contact-layout">
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
 
-        <div class="form-field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-        </div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
 
-        <div class="form-field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="6" required></textarea>
-        </div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
 
         <button class="button" type="submit">Send message</button>
-        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
 
-      <div class="contact-image-wrap">
-        <img class="rounded-image" src="./bakery-storefront_c.png" alt="Hearth &amp; Crumb Bakery storefront">
-        <p>Stop by the bakery and say hello. We look forward to seeing you.</p>
-      </div>
-    </section>
+      <img
+        class="feature-image"
+        src="./bakery-storefront_c.png"
+        alt="The bakery storefront"
+      >
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-current-year></span> Hearth &amp; Crumb Bakery</p>
-    <a href="./index.html">Back to home</a>
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
   </footer>
 </body>
 </html>
