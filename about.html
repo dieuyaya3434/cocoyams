@@ -3,36 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | The Little Bakery</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta name="description" content="Learn about the people and care behind Hearth &amp; Crumb Bakery.">
+  <title>About | Hearth &amp; Crumb Bakery</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html"><img src="bakery-logo_c.png" alt="The Little Bakery"></a>
+    <a class="brand" href="./index.html">
+      <img src="./bakery-logo_c.png" alt="Hearth &amp; Crumb Bakery">
+      <span>Hearth &amp; Crumb</span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="./index.html">Home</a>
+      <a href="./about.html" aria-current="page">About</a>
+      <a href="./products.html">Products</a>
+      <a href="./contact.html">Contact</a>
     </nav>
   </header>
 
-  <main class="page">
-    <h1>About our bakery</h1>
-    <p>We believe good baking starts with thoughtful ingredients, time, and a welcoming neighborhood bakery.</p>
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">Our story</p>
+      <h1>Baked slowly. Shared gladly.</h1>
+      <p>Hearth &amp; Crumb is a neighborhood bakery built around good ingredients, thoughtful craft, and the joy of gathering around the table.</p>
+    </section>
 
-    <img class="feature-image" src="bakery-bread_c.png" alt="Freshly baked bread">
+    <section class="section about-layout">
+      <div>
+        <h2>A little care goes a long way</h2>
+        <p>We believe the best bakes begin with the basics: flour, water, salt, and time. Our team prepares each batch with care, making bread and pastries for everyday breakfasts, celebrations, and everything in between.</p>
+        <p>Whether you are picking up your usual loaf or trying something new, we are glad you made us part of your day.</p>
+      </div>
+      <img class="rounded-image" src="./bakery-feature-large_c.png" alt="A freshly prepared bakery feature">
+    </section>
 
-    <h2>A little behind the scenes</h2>
-    <video class="feature-video" controls preload="metadata" poster="bakery-feature-small_c.png">
-      <source src="bakery-behind-scenes_c.mp4" type="video/mp4">
-      Your browser does not support video playback.
-    </video>
+    <section class="section feature-layout">
+      <img class="rounded-image" src="./bakery-feature-small_c.png" alt="Fresh bakery goods ready to share">
+      <div>
+        <h2>Made for the neighborhood</h2>
+        <p>From the first tray in the morning to the last loaf of the day, we aim to make our bakery a welcoming place for good food and good company.</p>
+        <a class="button" href="./products.html">See what we bake</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span class="year"></span> The Little Bakery</p>
+    <p>&copy; <span data-current-year></span> Hearth &amp; Crumb Bakery</p>
+    <a href="./contact.html">Contact us</a>
   </footer>
 </body>
 </html>
