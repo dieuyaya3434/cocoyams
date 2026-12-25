@@ -1,263 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta
-    name="description"
-    content="Discover fresh bread and bakery favorites from The Little Bakery."
-  >
-  <title>The Little Bakery</title>
-
-  <style>
-    :root {
-      --cream: #fffaf2;
-      --brown: #4d3023;
-      --rust: #a64b2a;
-      --muted: #735f53;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--brown);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    header {
-      padding: 1rem 5%;
-      background: var(--brown);
-      color: var(--white);
-    }
-
-    .header-inner {
-      width: min(1100px, 100%);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .brand {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: bold;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    nav a {
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    nav a:hover,
-    nav a:focus {
-      text-decoration: underline;
-    }
-
-    main {
-      width: min(1100px, 90%);
-      margin: 0 auto;
-      padding: 3rem 0;
-    }
-
-    .intro {
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .intro h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-    }
-
-    .intro p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .product {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2rem;
-      align-items: center;
-      padding: 1.5rem;
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgb(77 48 35 / 10%);
-    }
-
-    .product-image,
-    .feature-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-    }
-
-    .product-info h2 {
-      margin-top: 0;
-      font-size: 2rem;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 0.75rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 6px;
-      background: var(--rust);
-      color: var(--white);
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .button:hover,
-    .button:focus {
-      background: var(--brown);
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .feature-card {
-      padding: 1rem;
-      background: var(--white);
-      border-radius: 12px;
-      box-shadow: 0 5px 18px rgb(77 48 35 / 8%);
-    }
-
-    .feature-card h2 {
-      margin-bottom: 0.25rem;
-      font-size: 1.25rem;
-    }
-
-    .feature-card p {
-      margin-top: 0;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 1.5rem 5%;
-      background: var(--brown);
-      color: var(--white);
-      text-align: center;
-    }
-
-    footer p {
-      margin: 0;
-    }
-
-    @media (max-width: 750px) {
-      .product {
-        grid-template-columns: 1fr;
-      }
-
-      .features {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 500px) {
-      .header-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>Home | The Little Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="brand">The Little Bakery</p>
-
-      <nav aria-label="Main navigation">
-        <a href="./index.html">Home</a>
-        <a href="./products.html">Products</a>
-        <a href="./about.html">About</a>
-        <a href="./contact.html">Contact</a>
-      </nav>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="bakery-logo_c.png" alt="The Little Bakery">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Fresh from the oven</h1>
-      <p>Discover the bakery’s breads and daily favorites.</p>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Fresh from our ovens</p>
+        <h1>Good bread. Made with care.</h1>
+        <p>Small-batch baking, comforting classics, and something delicious for every day.</p>
+        <a class="button" href="products.html">Explore our baking</a>
+      </div>
+      <img src="bakery-feature-large_c.png" alt="Freshly baked bakery treats">
     </section>
 
-    <section class="product" aria-labelledby="product-title">
-      <img
-        class="product-image"
-        src="./bakery-signature-loaf_c.png"
-        alt="The bakery's signature loaf"
-      >
-
-      <div class="product-info">
-        <h2 id="product-title">Signature Loaf</h2>
-        <p>
-          Baked fresh for the day. Contact the bakery for current availability
-          and pricing.
-        </p>
-        <a class="button" href="./contact.html">Contact the bakery</a>
+    <section class="welcome">
+      <img src="bakery-feature-small_c.png" alt="A selection from the bakery">
+      <div>
+        <h2>Welcome to our bakery</h2>
+        <p>We bake fresh each day with simple ingredients and a little extra care.</p>
+        <audio controls preload="none">
+          <source src="bakery-welcome.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
       </div>
     </section>
 
-    <section class="features" aria-label="Bakery highlights">
-      <article class="feature-card">
-        <img
-          src="./bakery-feature-large_c.png"
-          alt="A selection of bakery products"
-          loading="lazy"
-        >
-        <h2>Freshly baked</h2>
-        <p>Explore the bakery’s freshly made favorites.</p>
-      </article>
-
-      <article class="feature-card">
-        <img
-          src="./bakery-feature-small_c.png"
-          alt="A bakery product shown up close"
-          loading="lazy"
-        >
-        <h2>Bakery favorites</h2>
-        <p>See more of the products made at the bakery.</p>
-      </article>
-
-      <article class="feature-card">
-        <img
-          src="./bakery-storefront_c.png"
-          alt="The bakery storefront"
-          loading="lazy"
-        >
-        <h2>Visit us</h2>
-        <p>Use the contact page to ask about visiting or placing an order.</p>
-      </article>
+    <section class="photo-banner">
+      <img src="bakery-storefront_c.png" alt="The Little Bakery storefront">
+      <div>
+        <h2>Come on in</h2>
+        <p>Find your new favorite loaf, pastry, or sweet treat.</p>
+        <a class="button" href="contact.html">Visit or contact us</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 The Little Bakery</p>
+  <footer class="site-footer">
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
+    <audio controls preload="none">
+      <source src="bakery-welcome-mixed_c.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
   </footer>
 </body>
 </html>
