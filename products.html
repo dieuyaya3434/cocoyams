@@ -3,47 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Products | The Little Bakery</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta name="description" content="Browse the fresh bakes at Hearth &amp; Crumb Bakery.">
+  <title>Products | Hearth &amp; Crumb Bakery</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html"><img src="bakery-logo_c.png" alt="The Little Bakery"></a>
+    <a class="brand" href="./index.html">
+      <img src="./bakery-logo_c.png" alt="Hearth &amp; Crumb Bakery">
+      <span>Hearth &amp; Crumb</span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./products.html" aria-current="page">Products</a>
+      <a href="./contact.html">Contact</a>
     </nav>
   </header>
 
-  <main class="page">
-    <h1>From our ovens</h1>
-    <p>Here are a few bakery favorites. Ask us what’s fresh today.</p>
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">Fresh from the oven</p>
+      <h1>Find your next favorite</h1>
+      <p>Browse our bakery favorites. Availability may change as each day's batches sell out.</p>
+    </section>
 
-    <section class="product-grid" aria-label="Bakery favorites">
-      <article class="product-card">
-        <img src="bakery-bread_c.png" alt="Freshly baked bread">
-        <h2>Fresh bread</h2>
-      </article>
-      <article class="product-card">
-        <img src="bakery-signature-loaf_c.png" alt="The bakery’s signature loaf">
-        <h2>Signature loaf</h2>
-      </article>
-      <article class="product-card">
-        <img src="bakery-feature-large_c.png" alt="A large selection of bakery treats">
-        <h2>Bakery favorites</h2>
-      </article>
-      <article class="product-card">
-        <img src="bakery-feature-small_c.png" alt="A small selection of bakery treats">
-        <h2>Something sweet</h2>
-      </article>
+    <section class="section">
+      <div class="product-controls">
+        <label for="product-search">Search products</label>
+        <input id="product-search" type="search" placeholder="Try “loaf” or “pastry”">
+
+        <label for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="all">All products</option>
+          <option value="bread">Bread</option>
+          <option value="pastry">Pastry</option>
+          <option value="specialty">Specialty</option>
+        </select>
+      </div>
+
+      <p id="product-count" class="filter-status" aria-live="polite"></p>
+
+      <div class="product-grid">
+        <article class="product-card" data-category="bread" data-name="signature loaf sourdough bread">
+          <img src="./bakery-signature-loaf_c.png" alt="Signature bakery loaf">
+          <div class="product-card-copy">
+            <p class="eyebrow">Bread</p>
+            <h2>Signature Loaf</h2>
+            <p>A hearty, crusty loaf made for sharing.</p>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="pastry" data-name="morning pastries fresh pastries">
+          <img src="./bakery-feature-small_c.png" alt="Fresh morning pastries">
+          <div class="product-card-copy">
+            <p class="eyebrow">Pastry</p>
+            <h2>Morning Pastries</h2>
+            <p>A rotating selection of tender, flaky favorites.</p>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="specialty" data-name="bakery favorites specialty bakes">
+          <img src="./bakery-feature-large_c.png" alt="A selection of bakery favorites">
+          <div class="product-card-copy">
+            <p class="eyebrow">Specialty</p>
+            <h2>Bakery Favorites</h2>
+            <p>Seasonal treats baked in small batches.</p>
+          </div>
+        </article>
+      </div>
+
+      <p id="no-products" class="empty-state" hidden>No products match your search. Try another term or category.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span class="year"></span> The Little Bakery</p>
+    <p>&copy; <span data-current-year></span> Hearth &amp; Crumb Bakery</p>
+    <a href="./contact.html">Contact us</a>
   </footer>
 </body>
 </html>
