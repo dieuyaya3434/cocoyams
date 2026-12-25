@@ -1,126 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta
-    name="description"
-    content="Browse breads, pastries, and cakes from North Star Bakery."
-  >
-  <title>Our Products | North Star Bakery</title>
-
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <title>Products | The Little Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="./index.html">North Star Bakery</a>
-
+    <a class="brand" href="index.html"><img src="bakery-logo_c.png" alt="The Little Bakery"></a>
     <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="./index.html">Home</a></li>
-        <li><a href="./products.html" aria-current="page">Our Products</a></li>
-        <li><a href="./about.html">About</a></li>
-        <li><a href="./contact.html">Contact &amp; Pre-Orders</a></li>
-      </ul>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="page-intro">
-      <p class="eyebrow">Baked fresh in small batches</p>
-      <h1>Our Products</h1>
-      <p>Freshly baked each morning, using good ingredients and a little patience.</p>
-    </section>
+  <main class="page">
+    <h1>From our ovens</h1>
+    <p>Here are a few bakery favorites. Ask us what’s fresh today.</p>
 
-    <section class="content-section" aria-labelledby="menu-heading">
-      <h2 id="menu-heading">Browse the menu</h2>
-
-      <div class="filter-buttons" aria-label="Filter products">
-        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-button" type="button" data-filter="bread" aria-pressed="false">Breads</button>
-        <button class="filter-button" type="button" data-filter="pastry" aria-pressed="false">Pastries</button>
-        <button class="filter-button" type="button" data-filter="treat" aria-pressed="false">Cakes</button>
-      </div>
-
-      <div class="product-grid">
-        <article class="product-card" data-category="bread">
-          <figure>
-            <img
-              src="./bakery-signature-loaf_c.png"
-              alt="The bakery's signature loaf"
-              loading="lazy"
-            >
-            <figcaption>Slow-fermented and baked fresh each morning.</figcaption>
-          </figure>
-          <h3>House Sourdough</h3>
-          <p>A crisp crust, a chewy center, and a gentle tang.</p>
-        </article>
-
-        <article class="product-card" data-category="bread">
-          <figure>
-            <img
-              src="./bakery-feature-large_c.png"
-              alt="A bakery product from the large feature image"
-              loading="lazy"
-            >
-            <figcaption>A hearty loaf for sharing at the table.</figcaption>
-          </figure>
-          <h3>Country Loaf</h3>
-          <p>Our everyday loaf, made with a blend of wholesome flours.</p>
-        </article>
-
-        <article class="product-card" data-category="pastry">
-          <figure>
-            <img
-              src="./bakery-feature-small_c.png"
-              alt="A bakery product from the small feature image"
-              loading="lazy"
-            >
-            <figcaption>Made fresh in small batches.</figcaption>
-          </figure>
-          <h3>Butter Croissant</h3>
-          <p>Ask us about today’s pastries and availability.</p>
-        </article>
-
-        <article class="product-card" data-category="pastry">
-          <figure>
-            <img
-              src="./bakery-feature-small_c.png"
-              alt="A bakery product from the small feature image"
-              loading="lazy"
-            >
-            <figcaption>A cozy favorite, made fresh for the morning.</figcaption>
-          </figure>
-          <h3>Cinnamon Roll</h3>
-          <p>Ask us about today’s pastries and availability.</p>
-        </article>
-
-        <article class="product-card" data-category="treat">
-          <figure>
-            <img
-              src="./bakery-feature-large_c.png"
-              alt="A bakery product from the large feature image"
-              loading="lazy"
-            >
-            <figcaption>Ask us about today’s cakes and pre-order options.</figcaption>
-          </figure>
-          <h3>Cake</h3>
-          <p>Contact us to ask about available cakes and pre-orders.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="callout">
-      <h2>Want to place a pre-order?</h2>
-      <p>Send us a request and let us know what you’re looking for.</p>
-      <a class="button" href="./contact.html">Contact &amp; Pre-Orders</a>
+    <section class="product-grid" aria-label="Bakery favorites">
+      <article class="product-card">
+        <img src="bakery-bread_c.png" alt="Freshly baked bread">
+        <h2>Fresh bread</h2>
+      </article>
+      <article class="product-card">
+        <img src="bakery-signature-loaf_c.png" alt="The bakery’s signature loaf">
+        <h2>Signature loaf</h2>
+      </article>
+      <article class="product-card">
+        <img src="bakery-feature-large_c.png" alt="A large selection of bakery treats">
+        <h2>Bakery favorites</h2>
+      </article>
+      <article class="product-card">
+        <img src="bakery-feature-small_c.png" alt="A small selection of bakery treats">
+        <h2>Something sweet</h2>
+      </article>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 North Star Bakery</p>
-    <p>Made fresh with care in our neighborhood.</p>
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
   </footer>
 </body>
 </html>
