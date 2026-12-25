@@ -1,71 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn about the people and care behind North Star Bakery.">
-  <title>About | North Star Bakery</title>
+  <title>About | The Little Bakery</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">North Star Bakery</a>
+    <a class="brand" href="index.html"><img src="bakery-logo_c.png" alt="The Little Bakery"></a>
     <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Our Products</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="contact.html">Contact &amp; Pre-Orders</a></li>
-      </ul>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="page-intro">
-      <p class="eyebrow">A little about us</p>
-      <h1>Good baking brings people together.</h1>
-      <p>North Star Bakery is a neighborhood bakery built around fresh batches, familiar faces, and something delicious to take home.</p>
-    </section>
+  <main class="page">
+    <h1>About our bakery</h1>
+    <p>We believe good baking starts with thoughtful ingredients, time, and a welcoming neighborhood bakery.</p>
 
-    <section class="split-section">
-      <div>
-        <h2>Our approach</h2>
-        <p>We believe everyday moments deserve good bread and thoughtful treats. Our team prepares bakery favorites in small batches and welcomes neighbors to stop in.</p>
-        <p>Whether you’re picking up a loaf for dinner or planning a celebration, we’re happy to help you find something for the occasion.</p>
-      </div>
+    <img class="feature-image" src="bakery-bread_c.png" alt="Freshly baked bread">
 
-      <figure class="content-image">
-        <picture>
-          <source srcset="bakery-storefront_c.png" media="(min-width: 768px)">
-          <img src="bakery-storefront_c.png" alt="North Star Bakery's neighborhood storefront">
-        </picture>
-        <figcaption>A friendly stop for fresh bakery favorites.</figcaption>
-      </figure>
-    </section>
-
-    <section class="content-section">
-      <h2>What matters to us</h2>
-      <div class="feature-list">
-        <article class="feature-card">
-          <h3>Freshness</h3>
-          <p>We make our products in small batches and serve them fresh.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Welcome</h3>
-          <p>We want every visit to feel easy, warm, and neighborly.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Sharing</h3>
-          <p>Good food makes a thoughtful everyday treat or celebration.</p>
-        </article>
-      </div>
-    </section>
+    <h2>A little behind the scenes</h2>
+    <video class="feature-video" controls preload="metadata" poster="bakery-feature-small_c.png">
+      <source src="bakery-behind-scenes_c.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 North Star Bakery</p>
-    <p>Made fresh with care in our neighborhood.</p>
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
   </footer>
 </body>
 </html>
