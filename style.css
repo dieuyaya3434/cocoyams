@@ -1,3 +1,4 @@
+
 :root {
   --ink: #34271f;
   --cream: #fffaf2;
@@ -94,12 +95,12 @@ nav a[aria-current="page"] {
   padding: 4rem 1.5rem;
 }
 
+/* Two-column layouts */
 .hero,
 .welcome,
 .storefront,
 .about-layout,
-.feature-layout,
-.contact-layout {
+.feature-layout {
   align-items: center;
   display: grid;
   gap: 3rem;
@@ -269,9 +270,17 @@ textarea:focus {
   padding: 1rem 0;
 }
 
+/* Contact page layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
 .contact-form {
   display: grid;
   gap: 1rem;
+  max-width: 600px;
 }
 
 .form-field {
@@ -303,6 +312,7 @@ textarea {
   margin: 0;
 }
 
+/* Mobile responsive design */
 @media (max-width: 700px) {
   .site-header {
     align-items: flex-start;
@@ -317,8 +327,7 @@ textarea {
   .welcome,
   .storefront,
   .about-layout,
-  .feature-layout,
-  .contact-layout {
+  .feature-layout {
     grid-template-columns: 1fr;
   }
 
@@ -341,5 +350,9 @@ textarea {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
   }
 }
